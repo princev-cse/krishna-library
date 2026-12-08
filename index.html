@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1f5c"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Krishna Library">
 <title>Krishna Library</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
 :root{--bg:#eef3ff;--card:#fff;--tx:#0a1f5c;--mu:#5f6f9a;--bd:#dbe4fb;--navy:#0a1f5c;--blue:#1e5bd8;--gold:#ffc21a;--ok:#16a34a;--bad:#e11d48;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -44,6 +46,10 @@ input[readonly]{opacity:.7}.tabs button{font-size:10px;padding:6px 1px}
 .banner{margin:-14px -14px 14px;position:relative}.banner img{width:100%;display:block}.banner:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,#0a1640)}
 body.dk{--bg:#0a1640;--card:rgba(18,34,86,.88);--tx:#f3f6ff;--mu:#a9b9e6;--bd:rgba(255,194,26,.38);background:radial-gradient(120% 60% at 50% 0,#16307a 0,#0a1640 60%,#060c26)}
 .dk .seg button.on{background:var(--gold);color:#3a2800}.dk #gs,.dk #go{background:linear-gradient(135deg,#ffd75e,#ffc21a);color:#3a2800}.dk .chips div{background:rgba(18,34,86,.7)}.dk .chips b{color:var(--gold)}.dk input{background:rgba(255,255,255,.06)}
+.smap{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}.sc{border-radius:14px;background:var(--bg);text-align:center;padding:6px 2px;border:2px solid transparent;cursor:pointer}.sc img,.sc span{width:38px;height:38px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;margin:0 auto;font-weight:800;color:var(--mu);font-size:15px;background:var(--bd)}.sc small{display:block;font-size:10px;color:var(--mu);margin-top:3px;font-weight:700}.sc.in{border-color:var(--gold);background:#fff6d6}.sc.in span{background:var(--gold);color:#3a2800}.sc.in small{color:#7a5600}.sc.rv{background:#e0e9ff}.sc.rv span{background:#cfe0ff;color:#1e4bb5}
+.pf{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);display:block;margin:0 auto 8px;background:var(--bd)}.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}.kv:first-of-type{border:0}.kv span:first-child{color:var(--mu)}.kv span:last-child{text-align:right;font-weight:600}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg div{text-align:center;padding:10px 4px;border-radius:16px;background:var(--bg);font-size:11px;color:var(--mu);opacity:.45}.bdg div.ok{opacity:1;background:#fff6d6;color:#7a5600;font-weight:700}.bdg b{display:block;font-size:24px}
+.fx{animation:fu .25s ease}@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fx{animation:none}}button:disabled{opacity:.5}
 #qr{display:flex;justify-content:center;margin:10px 0}
 .qt{margin:18px 0 0;padding:18px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#0a1f5c,#1e5bd8);color:#fff;font-size:17px;font-weight:700;line-height:1.55}.qt small{display:block;margin-top:8px;color:var(--gold);font-size:12px;font-weight:600}video{width:100%;border-radius:14px;background:#000;margin-bottom:8px}
 #toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:9;display:none}
@@ -60,7 +66,9 @@ const LIB={wa:'917091161053',addr:'Pandwa More, Lami Patra Road, Palamu, Jharkha
 const contact=()=>`<div class="card" style="margin-top:12px"><h3>📍 Visit us</h3><p style="margin:0 0 10px">${LIB.addr}</p><div class="row"><button class="w" onclick="window.open('https://wa.me/${LIB.wa}?text='+encodeURIComponent('Hello, I want to know about Krishna Library admission.'),'_blank')">💬 WhatsApp</button><button class="s" onclick="location.href='tel:+${LIB.wa}'">📞 Call</button></div><button class="s" style="width:100%;margin-top:8px" onclick="window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Krishna Library, '+LIB.addr),'_blank')">🗺️ Open in Google Maps</button></div>`;
 const SB_URL='https://cuvksrgxuqwjxezbqzvn.supabase.co',SB_KEY='sb_publishable_jn4LYWC_xj9iG_WvKge-Rw_DacUSW7N',MAIL='@krishnalibrary.app';
 const sb=supabase.createClient(SB_URL,SB_KEY);
-const S={creds:{},mode:null,owner:false,me:null,tab:'home',lm:'s',students:[],notices:[],queries:[],db:null,ready:false,askSeat:false};
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=document.getElementById('ib');if(b)b.style.display='block'});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const S={hol:[],sun:false,creds:{},mode:null,owner:false,me:null,tab:'home',lm:'s',students:[],notices:[],queries:[],db:null,ready:false,askSeat:false};
 const mkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const today=()=>new Date().toISOString().slice(0,10);
 const dayOf=t=>new Date(t).toISOString().slice(0,10);
@@ -71,10 +79,22 @@ function dues(s){const f=+s.fee||0,paid=s.paid||[];const now=new Date();const mi
  (s.periods||[{from:s.joined||Date.now()}]).forEach(p=>{const j=new Date(p.from),e=p.to?new Date(p.to):now;for(let d=new Date(j.getFullYear(),j.getMonth(),1);d<=e;d.setMonth(d.getMonth()+1)){const k=mkey(d);if(!paid.includes(k)&&!miss.includes(k))miss.push(k)}});
  return{months:miss,amt:miss.length*f}}
 const hoursOf=(s,key)=>(s.att||[]).filter(a=>a.out&&(!key||new Date(a.in).toISOString().slice(0,7)===key)).reduce((t,a)=>t+(a.out-a.in),0)/3600000;
-const openA=s=>{const a=s.att||[],l=a[a.length-1];return l&&!l.out?l:null};
+const openA=s=>{const a=s.att||[],l=a[a.length-1];return l&&!l.out&&Date.now()-l.in<14*36e5?l:null};
 function wa(num,text){num=String(num||'').replace(/\D/g,'');if(num.length===10)num='91'+num;window.open('https://wa.me/'+num+'?text='+encodeURIComponent(text),'_blank')}
 const save=s=>S.db.collection('students').doc(s.id).set(s).catch(()=>toast('Save failed'));
 const me=()=>S.students.find(s=>s.id===S.me);
+const closed=k=>S.hol.includes(k)||(S.sun&&new Date(k+'T00:00:00Z').getUTCDay()===0);
+const streakOf=s=>{const dh=dayHours(s);let n=0,t=Date.now();if(!dh[dayOf(t)])t-=864e5;for(let i=0;i<400;i++){const k=dayOf(t);if(dh[k]>0)n++;else if(!closed(k))break;t-=864e5}return n};
+const badges=s=>{const tot=Object.values(dayHours(s)).reduce((a,b)=>a+b,0),st=streakOf(s);return[['🔥','3-day streak',st>=3],['⚡','7-day streak',st>=7],['👑','30-day streak',st>=30],['⏱️','50 hours',tot>=50],['📚','100 hours',tot>=100],['🏆','250 hours',tot>=250]]};
+const planNote=s=>{const d=dues(s);if(d.amt)return`<div class="card" style="border:2px solid #e11d48"><b>⚠️ Fee due: ₹${d.amt}</b><div class="mu">Please pay at the library.</div></div>`;const n=new Date(),left=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate();return left<=5?`<div class="card" style="border:2px solid var(--gold)"><b>⏳ Your plan ends in ${left+1} day(s)</b><div class="mu">Renew to continue without a break.</div></div>`:''};
+function payFee(s){const m=dues(s).months[0];s.paid=[...(s.paid||[]),m];s.pays=[...(s.pays||[]),{m,amt:+s.fee||0,t:Date.now()}];save(s);toast('Fee recorded ✔');
+ wa(s.wa,`✅ Payment received — Krishna Library\n\nName: ${s.name} (${s.id})\nPeriod: ${m}\nAmount: ₹${s.fee}\nDate: ${new Date().toLocaleDateString('en-IN')}\nReceipt: KL${String(Date.now()).slice(-6)}\n\nThank you! 🙏\nStudy • Focus • Achieve`)}
+function collection(){const now=new Date(),m={};S.students.forEach(s=>{if(s.pays&&s.pays.length)s.pays.forEach(p=>{const k=mkey(new Date(p.t));m[k]=(m[k]||0)+p.amt});else(s.paid||[]).forEach(k=>{m[k]=(m[k]||0)+(+s.fee||0)})});
+ const items=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);items.push({l:d.toLocaleDateString('en-IN',{month:'short'}),v:m[mkey(d)]||0,hl:i===0})}return{items,cur:m[mkey(now)]||0}}
+function csv(name,rows){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';const t='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name+'-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Downloaded '+name)}
+const saveHol=()=>DB.collection('settings').doc('holidays').set({days:S.hol,sun:S.sun});
+const queue=(btn,list,msgf,label)=>{let i=0;btn.onclick=()=>{wa(list[i].wa,msgf(list[i]));i++;if(i>=list.length){btn.textContent='✅ All done';btn.disabled=true}else btn.textContent=label+' — next: '+list[i].name+' ('+(i+1)+'/'+list.length+')'}};
+const admCard=()=>S.adm?`<div class="card" style="border:2px solid var(--gold)"><h3>✅ Admission done: ${esc(S.adm.n)}</h3><p>ID: <b>${esc(S.adm.id)}</b><br>Password: <b>${esc(S.adm.pass)}</b></p><button class="w" id="sw" style="width:100%;margin-bottom:8px">Send congratulations + ID & password on WhatsApp</button><button class="s" id="cp" style="width:100%">Copy ID & password</button><button class="s sm" id="dm" style="width:100%;margin-top:8px">Done — new admission</button></div>`:'';
 const logo=`<img src="${LOGO_IMG}" width="58" height="58" alt="" style="border-radius:14px;object-fit:cover;border:1.5px solid #ffc21a">`;
 const QUOTES=['कर्म करो, फल की चिंता मत करो।','मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।','आज की मेहनत ही कल की सफलता है।','जो पढ़ेगा, वही बढ़ेगा।','हार मत मानो, हर सुबह एक नई शुरुआत है।'];
 const quote=()=>`<div class="qt">“${QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length]}”<small>🙏 जय श्री कृष्ण</small></div>`;
@@ -82,16 +102,18 @@ const brand=extra=>`<div class="hero"><div class="brand">${logo}<div><h1>KRISHNA
 
 const DB={collection:c=>({doc:id=>({set:async d=>{let r;
  if(S.mode==='s'&&c==='students')r=await sb.from('docs').update({data:d}).eq('collection',c).eq('id',id);
- else if(c==='queries')r=await sb.from('docs').insert({collection:c,id,data:d});
+ else if(c==='queries'&&S.mode==='s')r=await sb.from('docs').insert({collection:c,id,data:d});
  else r=await sb.from('docs').upsert({collection:c,id,data:d});
  if(r.error){toast('Error: '+r.error.message);throw r.error}
- if(S.mode==='o')load().then(()=>{if(!document.activeElement.matches('input,textarea,select'))draw()})}})})};
+ if(S.mode==='o')load().then(()=>{if(canRedraw())draw()})}})})};
 S.db=DB;
-async function load(){const{data,error}=await sb.from('docs').select('collection,id,data').in('collection',['students','notices','queries','creds']);if(error)return;
- S.students=[];S.notices=[];S.queries=[];S.creds={};
- data.forEach(r=>{if(r.collection==='students')S.students.push({id:r.id,...r.data});else if(r.collection==='notices')S.notices.push({id:r.id,...r.data});else if(r.collection==='queries')S.queries.push({id:r.id,...r.data});else S.creds[r.id]=r.data.pass});S.ready=true}
-let poll;function startPoll(){clearInterval(poll);poll=setInterval(async()=>{if(!S.mode)return;await load();if(!document.activeElement.matches('input,textarea,select')&&!cam)draw()},20000)}
-async function resume(){await load();const{data:o}=await sb.from('owners').select('uid');
+const canRedraw=()=>!document.activeElement.matches('input,textarea,select')&&!cam&&!['add','edit','scan'].includes(S.tab);
+async function load(){const{data,error}=await sb.from('docs').select('collection,id,data').in('collection',['students','notices','queries','creds','settings']);if(error)return;
+ S.students=[];S.notices=[];S.queries=[];S.creds={};S.hol=[];S.sun=false;
+ data.forEach(r=>{if(r.collection==='students')S.students.push({id:r.id,...r.data});else if(r.collection==='notices')S.notices.push({id:r.id,...r.data});else if(r.collection==='queries')S.queries.push({id:r.id,...r.data});else if(r.collection==='settings'){S.hol=r.data.days||[];S.sun=!!r.data.sun}else S.creds[r.id]=r.data.pass});S.ready=true}
+let poll;function startPoll(){clearInterval(poll);poll=setInterval(async()=>{if(!S.mode||document.hidden)return;await load();if(canRedraw())draw()},30000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.mode)load().then(()=>{if(canRedraw())draw()})});
+async function resume(){await load();const{data:{user}}=await sb.auth.getUser();S.uid=user&&user.id;const{data:o}=await sb.from('owners').select('uid');
  if(o&&o.length){S.mode='o';S.tab='home'}else{const s=S.students[0];if(!s||s.status==='left'){await sb.auth.signOut();toast('Account inactive');return false}S.mode='s';S.me=s.id;S.tab='home'}
  draw();startPoll();return true}
 async function init(){draw();try{const{data:{session}}=await sb.auth.getSession();if(session)await resume()}catch(e){}S.ready=true}
@@ -102,16 +124,16 @@ function draw(){
  <div class="card"><div class="seg"><button id="bs" class="${S.lm==='s'?'on':''}">Student</button><button id="bo" class="${S.lm==='o'?'on':''}">Owner</button></div>
  ${S.lm==='o'?`<h3>Owner Login</h3><input id="oe" type="email" placeholder="Owner email"><input id="op" type="password" placeholder="Password"><button id="go" style="width:100%">Login</button>`
  :`<h3>Student Login</h3><input id="sid" placeholder="Student ID (e.g. KL1001)"><input id="spw" type="password" placeholder="Password"><button id="gs" style="width:100%">Login</button>`}</div>
- ${contact()}${S.db?'':'<p class="mu">Connecting to data…</p>'}${quote()}`;
-  $('#bs').onclick=()=>{S.lm='s';draw()};$('#bo').onclick=()=>{S.lm='o';draw()};
+ ${contact()}<button id="ib" class="gold" style="width:100%;margin-top:10px;display:${dip?'block':'none'}">📲 Install App</button>${/iPhone|iPad/.test(navigator.userAgent)?'<p class="mu" style="text-align:center">iPhone: tap Share → Add to Home Screen</p>':''}${S.db?'':'<p class="mu">Connecting to data…</p>'}${quote()}`;
+  $('#bs').onclick=()=>{S.lm='s';draw()};if($('#ib'))$('#ib').onclick=async()=>{if(dip){dip.prompt();dip=null;$('#ib').style.display='none'}};$('#bo').onclick=()=>{S.lm='o';draw()};
   if($('#go'))$('#go').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('#oe').value.trim(),password:$('#op').value});if(error)return toast('Wrong email or password');if(!(await resume())){}};
   if($('#gs'))$('#gs').onclick=async()=>{const id=$('#sid').value.trim().toLowerCase();const{error}=await sb.auth.signInWithPassword({email:id+MAIL,password:$('#spw').value});if(error)return toast('Wrong ID or password');await resume()};
   return}
- const tabs=S.mode==='o'?[['home','🏠','Home'],['add','➕','Admission'],['fees','💰','Fees'],['msg','📢','Notices'],['qry','💬','Queries']]
-  :[['home','🏠','Home'],['scan','📷','Scan'],['analysis','📊','Analysis'],['fees','💰','Fees'],['msg','🔔','Updates'],['me','👤','Profile']];
+ const tabs=S.mode==='o'?[['home','🏠','Home'],['stu','👥','Students'],['add','➕','Admission'],['fees','💰','Fees'],['msg','📢','Notices'],['qry','💬','Queries']]
+  :[['home','🏠','Home'],['scan','✅','In/Out'],['analysis','📊','Analysis'],['fees','💰','Fees'],['msg','🔔','Updates'],['me','👤','Profile']];
  A.innerHTML=brand('<button class="fit s sm" id="lo">Logout</button>')+`<div id="v"></div>${quote()}<div class="tabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}"><span>${t[1]}</span>${t[2]}</button>`).join('')}</div>`;
  $('#lo').onclick=()=>{stopCam();sb.auth.signOut();S.mode=null;S.students=[];draw()};
- document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{stopCam();S.tab=b.dataset.t;S.askSeat=false;draw()});
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{stopCam();S.tab=b.dataset.t;S.askSeat=false;draw();$('#v').classList.add('fx')});
  (S.mode==='o'?ownerV:studV)[S.tab]($('#v'));
 }
 const small=(file,px,q,cb)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,px/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q))};im.src=URL.createObjectURL(file)};
@@ -119,19 +141,55 @@ const square=(file,cb)=>{const im=new Image();im.onload=()=>{const c=document.cr
 
 /* ---------- OWNER ---------- */
 const ownerV={
-home(v){const t=today();const AS=S.students.filter(s=>s.status!=='left'),LS=S.students.filter(s=>s.status==='left');
- const inNow=AS.filter(s=>openA(s)).length;
- const pres=AS.filter(s=>(s.att||[]).some(a=>dayOf(a.in)===t));
+home(v){const t=today();const AS=S.students.filter(s=>s.status!=='left');
+ const inNow=AS.filter(s=>openA(s));const pres=AS.filter(s=>(s.att||[]).some(a=>dayOf(a.in)===t));
  const totalDue=AS.reduce((a,s)=>a+dues(s).amt,0);
- v.innerHTML=`<div class="stat"><div><b>${AS.length}</b>Active students</div><div><b>${pres.length}</b>Present today</div><div><b>${AS.length-pres.length}</b>Absent today</div><div><b>₹${totalDue}</b>Total dues</div></div>
- <div class="card"><h3>Seat map — ${inNow} in library now</h3><div class="seats">${Array.from({length:SEATS},(_,i)=>{const n=i+1,inn=AS.some(s=>openA(s)&&openA(s).seat==n),rv=AS.some(s=>String(s.seat)===String(n));return`<i class="${inn?'in':rv?'rv':''}">${n}</i>`}).join('')}</div><div class="lg"><u class="a">Occupied</u><u class="c">Reserved</u><u>Free</u></div></div>
- <div class="card"><h3>Students</h3>${AS.length?AS.map(s=>{const p=pres.includes(s),d=dues(s);const ta=(s.att||[]).filter(a=>dayOf(a.in)===t).pop();return`<div class="it row"><img class="av fit" src="${esc(s.photo||'')}" alt=""><div><b>${esc(s.name)}</b><div class="mu">${esc(s.id)} · ${s.hours||''}h · ${esc(s.slot)}</div><div class="mu">${esc(s.exam)}</div>${ta?`<div class="mu">📍 Seat ${ta.seat} today${s.seat?' (reserved)':''}</div>`:s.seat?`<div class="mu">🔒 Reserved seat ${s.seat}</div>`:''}</div><div class="fit" style="text-align:right"><span class="pill ${p?'g':'r'}">${p?'Present':'Absent'}</span><div class="mu">${d.amt?'Due ₹'+d.amt:'Clear'}</div><button class="sm s ed" data-i="${s.id}" style="margin-top:4px">Edit</button> <button class="sm s lf" data-i="${s.id}" style="margin-top:4px">Left</button></div></div>`}).join(''):'<p class="mu">No students yet. Use "Admission" to add.</p>'}</div>
- <div class="card"><h3>Left students (${LS.length})</h3>${LS.map(s=>`<div class="it row"><span>${esc(s.name)} <span class="mu">${esc(s.id)}${dues(s).amt?' · Due ₹'+dues(s).amt:''}</span></span><button class="sm fit rj" data-i="${s.id}">Re-join</button></div>`).join('')||'<p class="mu">None</p>'}</div>
- <div class="card"><h3>Library QR (one for everyone)</h3><div id="qr"></div><p class="mu" style="text-align:center">Print and paste at the entrance. Code: KRISHNA-LIB</p></div>`;
+ v.innerHTML=`<div class="stat"><div><b>${AS.length}</b>Active students</div><div><b>${pres.length}</b>Present today</div><div><b>${closed(t)?0:AS.length-pres.length}</b>${closed(t)?'Closed today':'Absent today'}</div><div><b>₹${totalDue}</b>Total dues</div></div>
+ <div class="card"><h3>Seat map — ${inNow.length} in library now</h3><div class="smap">${Array.from({length:SEATS},(_,i)=>{const n=i+1,inn=inNow.find(s=>openA(s).seat==n),rv=AS.find(s=>String(s.seat)===String(n));return`<div class="sc ${inn?'in':rv?'rv':''}" data-n="${n}">${inn&&inn.photo?`<img src="${esc(inn.photo)}" alt="">`:`<span>${inn?'👤':rv?'🔒':n}</span>`}<small>${n}</small></div>`}).join('')}</div><div class="lg"><u class="a">Sitting now</u><u class="c">Reserved</u><u>Free</u></div><div id="sinfo" class="mu" style="margin-top:10px">Tap a seat to see who is there</div></div>
+ <div class="card"><h3>Library QR (one for everyone)</h3><div id="qr"></div><p class="mu" style="text-align:center">Print and paste at the entrance. Code: KRISHNA-LIB</p></div>
+ <div class="card"><h3>Closed days (holidays)</h3><label class="row" style="margin-bottom:8px"><input type="checkbox" id="sun" ${S.sun?'checked':''} style="width:auto;flex:none;margin:0"><span>Library closed every Sunday</span></label><div class="row"><input type="date" id="hd"><button class="fit sm" id="ha" style="margin-bottom:8px">Add</button></div>${S.hol.slice().sort().reverse().slice(0,8).map(k=>`<div class="it row"><span>${k}</span><button class="sm s fit hx" data-k="${k}">Remove</button></div>`).join('')}<p class="mu">Closed days are not counted as absent.</p></div>
+ <div class="card"><h3>Backup (Excel / CSV)</h3><div class="row"><button class="s sm" id="b1">Students</button><button class="s sm" id="b2">Attendance</button><button class="s sm" id="b3">Payments</button></div><p class="mu">Download once a month and keep it safe.</p></div>`;
  try{new QRCode($('#qr'),{text:'KRISHNA-LIB',width:150,height:150})}catch(e){}
- v.querySelectorAll('.ed').forEach(b=>b.onclick=()=>{S.editId=b.dataset.i;S.tab='edit';draw()});
- v.querySelectorAll('.lf').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Sure?';return}const s=S.students.find(x=>x.id===b.dataset.i);s.periods=s.periods||[{from:s.joined}];s.periods[s.periods.length-1].to=Date.now();s.status='left';s.seat='';save(s);toast('Marked as left')});
+ $('#sun').onchange=e=>{S.sun=e.target.checked;saveHol();toast('Saved')};$('#ha').onclick=()=>{const k=$('#hd').value;if(!k)return;if(!S.hol.includes(k))S.hol.push(k);saveHol();draw()};
+ v.querySelectorAll('.hx').forEach(b=>b.onclick=()=>{S.hol=S.hol.filter(x=>x!==b.dataset.k);saveHol();draw()});
+ $('#b1').onclick=()=>csv('students',[['ID','Name','WhatsApp','Address','Gender','Exam','Plan hours','Slot','Seat','Fee','Status','Joined','Dues']].concat(S.students.map(s=>[s.id,s.name,s.wa,s.addr,s.gender,s.exam,s.hours,s.slot,s.seat,s.fee,s.status,new Date(s.joined).toLocaleDateString('en-IN'),dues(s).amt])));
+ $('#b2').onclick=()=>csv('attendance',[['ID','Name','Date','In','Out','Seat','Hours']].concat(S.students.flatMap(s=>(s.att||[]).map(a=>[s.id,s.name,dayOf(a.in),fmtT(a.in),a.out?fmtT(a.out):'',a.seat,a.out?((a.out-a.in)/36e5).toFixed(2):'']))));
+ $('#b3').onclick=()=>csv('payments',[['ID','Name','Period','Amount','Date']].concat(S.students.flatMap(s=>s.pays&&s.pays.length?s.pays.map(p=>[s.id,s.name,p.m,p.amt,new Date(p.t).toLocaleDateString('en-IN')]):(s.paid||[]).map(m=>[s.id,s.name,m,s.fee,'']))));
+ v.querySelectorAll('.sc').forEach(e=>e.onclick=()=>{const n=+e.dataset.n,inn=inNow.find(s=>openA(s).seat==n),rv=AS.find(s=>String(s.seat)===String(n));const w=inn||rv;
+  $('#sinfo').innerHTML=w?`<b>Seat ${n}</b> · ${esc(w.name)} (${esc(w.id)})<br>${inn?'🟡 Sitting since '+fmtT(openA(w).in):'🔒 Reserved · not in library now'} <button class="sm s" id="go1" style="margin-left:6px">Profile</button>`:`<b>Seat ${n}</b> · Free`;
+  if(w)$('#go1').onclick=()=>{S.profId=w.id;S.tab='prof';draw()}});
+},
+stu(v){const t=today();const AS=S.students.filter(s=>s.status!=='left'),LS=S.students.filter(s=>s.status==='left');
+ v.innerHTML=`<div class="card"><input id="q" placeholder="🔍 Search name or ID"><h3>Students (${AS.length})</h3><div id="sl">${AS.map(s=>{const p=(s.att||[]).some(a=>dayOf(a.in)===t),d=dues(s),o=openA(s);return`<div class="it row sr" data-i="${s.id}" data-s="${esc((s.name+' '+s.id).toLowerCase())}" style="cursor:pointer"><img class="av fit" src="${esc(s.photo||'')}" alt=""><div><b>${esc(s.name)}</b><div class="mu">${esc(s.id)} · ${s.hours||''}h · ${esc(s.slot)}</div><div class="mu">${o?'📍 Seat '+o.seat+' now':s.seat?'🔒 Seat '+s.seat:''}</div></div><div class="fit" style="text-align:right"><span class="pill ${p?'g':'r'}">${p?'Present':'Absent'}</span><div class="mu">${d.amt?'Due ₹'+d.amt:'Clear'}</div></div></div>`}).join('')||'<p class="mu">No students yet. Use Admission to add.</p>'}</div></div>
+ <div class="card"><h3>Left students (${LS.length})</h3>${LS.map(s=>`<div class="it row"><span class="sr" data-i="${s.id}" style="cursor:pointer">${esc(s.name)} <span class="mu">${esc(s.id)}${dues(s).amt?' · Due ₹'+dues(s).amt:''}</span></span><button class="sm fit rj" data-i="${s.id}">Re-join</button></div>`).join('')||'<p class="mu">None</p>'}</div>`;
+ $('#q').oninput=e=>{const q=e.target.value.toLowerCase();v.querySelectorAll('#sl .sr').forEach(r=>r.style.display=r.dataset.s.includes(q)?'':'none')};
+ v.querySelectorAll('.sr').forEach(r=>r.onclick=()=>{S.profId=r.dataset.i;S.tab='prof';draw()});
  v.querySelectorAll('.rj').forEach(b=>b.onclick=()=>{const s=S.students.find(x=>x.id===b.dataset.i);s.periods=s.periods||[{from:s.joined}];s.periods.push({from:Date.now()});s.status='active';save(s);toast('Re-joined');wa(s.wa,`Hello ${s.name}! Welcome back to Krishna Library 📚\nID: ${s.id}\nPassword: ${S.creds[s.id]||'(same as before)'}`)});
+},
+prof(v){const s=S.students.find(x=>x.id===S.profId);if(!s){S.tab='stu';return draw()}
+ const d=dues(s),dh=dayHours(s),t=today();const per=s.periods||[{from:s.joined}];
+ const inP=k=>per.some(p=>k>=dayOf(p.from)&&(!p.to||k<=dayOf(p.to)));
+ const lim=Math.max(per[0].from||Date.now(),Date.now()-60*864e5);const rows=[];
+ for(let x=Date.now();dayOf(x)>=dayOf(lim);x-=864e5){const k=dayOf(x);const es=(s.att||[]).filter(a=>dayOf(a.in)===k);if((inP(k)&&!closed(k))||es.length)rows.push({x,k,es})}
+ const pd=rows.filter(r=>r.es.length).length,ab=rows.filter(r=>!r.es.length&&r.k!==t).length,th=rows.reduce((a,r)=>a+(dh[r.k]||0),0);
+ const kv=(a,b)=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+ v.innerHTML=`<div class="row" style="margin-bottom:10px"><button class="s sm fit" id="bk">← Back</button><div></div></div>
+ <div class="card" style="text-align:center"><img class="pf" src="${esc(s.photo||'')}" alt=""><h3 style="margin:0">${esc(s.name)}</h3><div class="mu">${esc(s.id)} · ${s.status==='left'?'Left':'Active'}</div>
+ <div class="row" style="margin-top:10px"><button class="w sm" id="pw">WhatsApp</button><button class="s sm" id="pc">📞 Call</button><button class="s sm" id="pe">✏️ Edit</button></div></div>
+ <div class="card"><h3>Admission details</h3>${kv('WhatsApp',esc(s.wa))}${kv('Address',esc(s.addr))}${kv('Gender',esc(s.gender))}${kv('Exam',esc(s.exam))}${kv('Plan',s.hours+' hours')}${kv('Time slot',esc(s.slot))}${kv('Seat',s.seat?'🔒 '+s.seat+' (reserved)':'Not reserved')}${kv('Joined',new Date(s.joined).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}))}${kv('Login password',esc(S.creds[s.id]||'—'))}
+ <div style="margin-top:10px"><button class="s sm" id="vid">🪪 View ID proof (Aadhaar)</button></div><div id="idv"></div></div>
+ <div class="card"><h3>Fee record</h3>${kv('Fee',s.fee?'₹'+s.fee:'—')}${kv('Dues',d.amt?'<span class="pill r">₹'+d.amt+'</span>':'<span class="pill g">Clear</span>')}
+ ${(s.paid||[]).map(m=>`<div class="kv"><span>${m}</span><span class="pill g">Paid ✔</span></div>`).join('')}${d.months.map(m=>`<div class="kv"><span>${m}</span><span class="pill r">Unpaid</span></div>`).join('')}
+ ${d.amt?`<div class="row" style="margin-top:10px"><button class="sm" id="pay">✔ Paid + send receipt</button><button class="sm w" id="rem">Reminder</button></div>`:''}</div>
+ <div class="stat"><div><b>${pd}</b>Days present</div><div><b>${ab}</b>Days absent</div><div><b>${th.toFixed(1)}h</b>Total hours</div><div><b>${pd?(th/pd).toFixed(1):'0.0'}h</b>Avg per day</div></div>
+ <div class="card"><h3>Attendance record (last 60 days)</h3>${rows.map(r=>`<div class="it row"><span style="flex:.8"><b>${fmtD(r.x)}</b><div class="mu">${new Date(r.x).toLocaleDateString('en-IN',{weekday:'short'})}</div></span><span class="mu" style="flex:2">${r.es.map(a=>fmtT(a.in)+' → '+(a.out?fmtT(a.out):'—')+(a.seat?' · Seat '+a.seat:'')).join('<br>')}</span><span class="fit" style="text-align:right">${r.es.length?`<span class="pill g">Present</span><div class="mu">${(dh[r.k]||0).toFixed(1)}h</div>`:r.k===t?'<span class="pill b">Not yet</span>':'<span class="pill r">Absent</span>'}</span></div>`).join('')||'<p class="mu">No records yet</p>'}</div>
+ ${s.status!=='left'?'<button class="s" id="lf" style="width:100%">Mark as Left</button>':''}`;
+ $('#bk').onclick=()=>{S.tab='stu';S.profId=null;draw()};$('#pe').onclick=()=>{S.editId=s.id;S.tab='edit';draw()};
+ $('#pw').onclick=()=>wa(s.wa,'Hello '+s.name+', Krishna Library here.');$('#pc').onclick=()=>{location.href='tel:'+String(s.wa).replace(/\D/g,'')};
+ $('#vid').onclick=async()=>{const{data}=await sb.from('docs').select('data').eq('collection','idp').eq('id',s.id).maybeSingle();$('#idv').innerHTML=data&&data.data.img?`<img src="${data.data.img}" style="width:100%;border-radius:12px;margin-top:10px">`:'<p class="mu">No ID proof saved</p>'};
+ if($('#pay'))$('#pay').onclick=()=>{payFee(s);draw()};
+ if($('#rem'))$('#rem').onclick=()=>wa(s.wa,`Hello ${s.name}, Krishna Library: your fee of ₹${d.amt} is pending. Please pay at the earliest. 🙏`);
+ if($('#lf'))$('#lf').onclick=e=>{if(e.target.dataset.c!=='1'){e.target.dataset.c='1';e.target.textContent='Tap again to confirm Left';return}s.periods=s.periods||[{from:s.joined}];s.periods[s.periods.length-1].to=Date.now();s.status='left';s.seat='';save(s);toast('Marked as left');S.tab='stu';draw()};
 },
 edit(v){const s=S.students.find(x=>x.id===S.editId);if(!s){S.tab='home';return draw()}let pid=s.plan||'s';const pl=()=>PLANS.find(p=>p.id===pid);
  v.innerHTML=`<div class="card"><div class="row"><h3 style="margin:0">Edit ${esc(s.name)} · ${esc(s.id)}</h3><button class="s sm fit" id="bk">Back</button></div><br>
@@ -143,13 +201,13 @@ edit(v){const s=S.students.find(x=>x.id===S.editId);if(!s){S.tab='home';return d
  <input id="fe" type="number" value="${s.fee}" placeholder="Fee ₹"><button id="sv" style="width:100%">Save changes</button></div>`;
  const fill=ch=>{$('#sl').innerHTML=pl().slots.map(x=>`<option${x===s.slot&&pid===s.plan?' selected':''}>${x}</option>`).join('');if(ch)$('#fe').value=pl().price;v.querySelectorAll('.pc').forEach(e=>e.classList.toggle('on',e.dataset.p===pid))};
  v.querySelectorAll('.pc').forEach(e=>e.onclick=()=>{pid=e.dataset.p;fill(1)});fill(0);
- $('#rv').onchange=()=>{$('#rs').style.display=$('#rv').value==='yes'?'':'none'};$('#bk').onclick=()=>{S.tab='home';draw()};
+ $('#rv').onchange=()=>{$('#rs').style.display=$('#rv').value==='yes'?'':'none'};$('#bk').onclick=()=>{S.tab=S.profId?'prof':'stu';draw()};
  $('#sv').onclick=()=>{const n=$('#n').value.trim();if(!n)return toast('Name is required');const yes=$('#rv').value==='yes',rs=yes?$('#rs').value.trim():'';
   if(yes&&!rs)return toast('Enter the seat number');if(rs&&(+rs<1||+rs>SEATS))return toast('Seat must be 1–'+SEATS);if(rs&&S.students.some(x=>x.id!==s.id&&x.status!=='left'&&String(x.seat)===rs))return toast('Seat '+rs+' is already reserved');
   Object.assign(s,{name:n,wa:$('#wn').value,addr:$('#ad').value,exam:$('#ex').value,gender:$('#gd').value,plan:pid,hours:pl().h,slot:$('#sl').value,fee:+$('#fe').value||0,seat:rs});
-  s.log=[...(s.log||[]),{t:Date.now(),plan:pid,slot:s.slot,fee:s.fee,seat:rs}];save(s);toast('Changes saved ✔');S.tab='home';draw()}},
+  s.log=[...(s.log||[]),{t:Date.now(),plan:pid,slot:s.slot,fee:s.fee,seat:rs}];save(s);toast('Changes saved ✔');S.tab=S.profId?'prof':'stu';draw()}},
 add(v){let pid='s',photo='',idp='';const pl=()=>PLANS.find(p=>p.id===pid);
- v.innerHTML=`<div class="card"><h3>New Admission</h3>
+ v.innerHTML=`${admCard()}<div class="card"><h3>New Admission</h3>
  <div style="text-align:center"><img class="big" id="pv" alt=""><input type="file" id="ph" accept="image/*"></div>
  <input id="n" placeholder="Full name"><input id="wn" type="tel" placeholder="WhatsApp number">
  <div class="mu">Identity proof (Aadhaar card) photo</div><input type="file" id="idp" accept="image/*">
@@ -160,52 +218,74 @@ add(v){let pid='s',photo='',idp='';const pl=()=>PLANS.find(p=>p.id===pid);
  <div class="mu" style="margin-bottom:6px">Choose time slot</div><select id="sl"></select>
  <div class="mu" style="margin-bottom:6px">Seat reservation</div><select id="rv"><option value="no">No — student picks a seat when scanning</option><option value="yes">Yes — reserve a fixed seat</option></select><input id="rs" type="number" min="1" max="${SEATS}" placeholder="Seat number (1–${SEATS})" style="display:none">
  <input id="fe" type="number" placeholder="Fee ₹">
- <button id="sv" style="width:100%">Save Admission & Generate ID</button></div><div id="res"></div>`;
+ <button id="sv" style="width:100%">Save Admission & Generate ID</button></div>`;
  const fill=()=>{$('#sl').innerHTML=pl().slots.map(x=>`<option>${x}</option>`).join('');$('#fe').value=pl().price;v.querySelectorAll('.pc').forEach(e=>e.classList.toggle('on',e.dataset.p===pid))};
  v.querySelectorAll('.pc').forEach(e=>e.onclick=()=>{pid=e.dataset.p;fill()});fill();$('#rv').onchange=()=>{$('#rs').style.display=$('#rv').value==='yes'?'':'none'};
  $('#ph').onchange=e=>{const f=e.target.files[0];if(f)square(f,d=>{photo=d;$('#pv').src=d})};
  $('#idp').onchange=e=>{const f=e.target.files[0];if(f)small(f,700,.6,d=>{idp=d;toast('ID proof added')})};
+ if(S.adm){$('#sw').onclick=()=>wa(S.adm.wa,S.adm.msg);$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('ID: '+S.adm.id+'\nPassword: '+S.adm.pass);toast('Copied')};$('#dm').onclick=()=>{S.adm=null;draw()}}
  $('#sv').onclick=async()=>{const n=$('#n').value.trim();if(!n||!$('#wn').value.trim())return toast('Name and WhatsApp are required');
   const rs=$('#rv').value==='yes'?$('#rs').value.trim():'';if($('#rv').value==='yes'&&!rs)return toast('Enter the seat number to reserve');if(rs&&(+rs<1||+rs>SEATS))return toast('Seat must be 1–'+SEATS);if(rs&&S.students.some(x=>x.status!=='left'&&String(x.seat)===rs))return toast('Seat '+rs+' is already reserved');
   const nums=S.students.map(s=>+s.id.slice(2)||1000);const id='KL'+(Math.max(1000,...nums)+1);const pass=String(Math.floor(1000+Math.random()*9000))+'@'+n.slice(0,2).toLowerCase();
-  const tmp=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const{data:au,error:ae}=await tmp.auth.signUp({email:id.toLowerCase()+MAIL,password:pass});if(ae||!au.user)return toast('Could not create login: '+(ae?ae.message:'try again'));const uid=au.user.id;
+  $('#sv').disabled=true;const tmp=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const{data:au,error:ae}=await tmp.auth.signUp({email:id.toLowerCase()+MAIL,password:pass});if(ae||!au.user){$('#sv').disabled=false;return toast('Could not create login: '+(ae?ae.message:'try again'))}const uid=au.user.id;
   const s={id,uid,name:n,exam:$('#ex').value,gender:$('#gd').value,hours:pl().h,plan:pl().id,slot:$('#sl').value,addr:$('#ad').value,wa:$('#wn').value,fee:+$('#fe').value||0,photo,idp:!!idp,joined:Date.now(),periods:[{from:Date.now()}],status:'active',seat:rs,paid:[],att:[]};
-  await save(s);await DB.collection('creds').doc(id).set({pass});if(idp)await DB.collection('idp').doc(id).set({img:idp});$('#res').innerHTML=`<div class="card"><h3>✅ Admission done for ${esc(n)}</h3><p>ID: <b>${id}</b><br>Password: <b>${esc(pass)}</b></p><button class="w" id="sw" style="width:100%">Send ID & password on WhatsApp</button></div>`;
-  $('#sw').onclick=()=>wa(s.wa,`Hello ${n}! Welcome to Krishna Library 📚\nApp login:\nID: ${id}\nPassword: ${pass}\nPlan: ${s.hours} hours · ${s.slot}\nFee: ₹${s.fee}`)}},
-fees(v){v.innerHTML=`<div class="card"><h3>Fees & Dues</h3>${S.students.map(s=>{const d=dues(s);return`<div class="it"><div class="row"><div><b>${esc(s.name)}</b><div class="mu">Fee ₹${s.fee} · ${d.months.length} unpaid${s.status==='left'?' · Left':''}</div></div><div class="fit"><span class="pill ${d.amt?'r':'g'}">${d.amt?'₹'+d.amt:'Paid'}</span></div></div>
- ${d.amt?`<div class="row" style="margin-top:8px"><button class="sm pay" data-i="${s.id}">✔ Mark ${d.months[0]} paid</button><button class="sm w rem" data-i="${s.id}">WhatsApp reminder</button></div>`:''}</div>`}).join('')||'<p class="mu">No students</p>'}</div>`;
- v.querySelectorAll('.pay').forEach(b=>b.onclick=()=>{const s=S.students.find(x=>x.id===b.dataset.i);s.paid=[...(s.paid||[]),dues(s).months[0]];save(s);toast('Fee recorded ✔')});
+  await save(s);await DB.collection('creds').doc(id).set({pass});if(idp)await DB.collection('idp').doc(id).set({img:idp});S.adm={id,pass,n,wa:s.wa,msg:`🎉 Congratulations ${n}! Your admission at Krishna Library is confirmed.\n\n📚 Plan: ${s.hours} hours · ${s.slot}\n💰 Fee: ₹${s.fee}\n\n🔐 App Login\nID: ${id}\nPassword: ${pass}\n\nOpen app: ${location.origin}\n\nKrishna Library, Pandwa More, Lami Patra Road, Palamu\nStudy • Focus • Achieve 🙏`};draw()}},
+fees(v){const AS=S.students.filter(s=>s.status!=='left');const n=new Date(),left=new Date(n.getFullYear(),n.getMonth()+1,0).getDate()-n.getDate();
+ const dueL=AS.filter(s=>dues(s).amt),expL=left<=5?AS.filter(s=>!dues(s).amt):[];const col=collection();const k=x=>x>=1000?(x/1000).toFixed(1)+'k':x;
+ v.innerHTML=`<div class="stat"><div><b>₹${col.cur}</b>Collected this month</div><div><b>₹${AS.reduce((a,s)=>a+dues(s).amt,0)}</b>Pending dues</div></div>
+ <div class="card"><h3>Fee collection (last 6 months)</h3>${bars(col.items,Math.max(1,...col.items.map(x=>x.v)),0,k)}</div>
+ <div class="card"><h3>Reminders</h3><button class="w" id="ra" style="width:100%;margin-bottom:8px" ${dueL.length?'':'disabled'}>📣 Remind all with dues (${dueL.length})</button>${expL.length?`<button class="s" id="re" style="width:100%">⏳ Plan ends in ${left+1} day(s) — remind (${expL.length})</button>`:''}<p class="mu">Tap the button again for each next student (WhatsApp opens one by one).</p></div>
+ <div class="card"><h3>Fees & Dues</h3>${S.students.map(s=>{const d=dues(s);return`<div class="it"><div class="row"><div><b>${esc(s.name)}</b><div class="mu">Fee ₹${s.fee} · ${d.months.length} unpaid${s.status==='left'?' · Left':''}</div></div><div class="fit"><span class="pill ${d.amt?'r':'g'}">${d.amt?'₹'+d.amt:'Paid'}</span></div></div>
+ ${d.amt?`<div class="row" style="margin-top:8px"><button class="sm pay" data-i="${s.id}">✔ Paid + receipt</button><button class="sm w rem" data-i="${s.id}">Reminder</button></div>`:''}</div>`}).join('')||'<p class="mu">No students</p>'}</div>`;
+ if(dueL.length)queue($('#ra'),dueL,s=>`Hello ${s.name}, Krishna Library: your fee of ₹${dues(s).amt} is pending. Please pay at the earliest. 🙏`,'📣 Remind all');
+ if(expL.length)queue($('#re'),expL,s=>`Hello ${s.name}, Krishna Library: your plan ends in ${left+1} day(s). Please renew to continue without a break. 🙏`,'⏳ Plan reminder');
+ v.querySelectorAll('.pay').forEach(b=>b.onclick=()=>payFee(S.students.find(x=>x.id===b.dataset.i)));
  v.querySelectorAll('.rem').forEach(b=>b.onclick=()=>{const s=S.students.find(x=>x.id===b.dataset.i);wa(s.wa,`Hello ${s.name}, Krishna Library: your fee of ₹${dues(s).amt} is pending. Please pay at the earliest. 🙏`)})},
 msg(v){v.innerHTML=`<div class="card"><h3>Send a notice</h3><textarea id="mt" rows="3" placeholder="Message for all students…"></textarea><button id="pb" style="width:100%">Post in app</button></div>
  <div class="card"><h3>WhatsApp (individual)</h3><p class="mu">Type a message above, then tap WhatsApp for each student. Empty message sends a dues reminder.</p>${S.students.filter(s=>s.status!=='left').map(s=>`<div class="it row"><span>${esc(s.name)}</span><button class="sm w fit wm" data-i="${s.id}">WhatsApp</button></div>`).join('')}</div>
  <div class="card"><h3>Past notices</h3>${S.notices.slice().sort((a,b)=>b.t-a.t).map(n=>`<div class="it">${esc(n.text)}<div class="mu">${fmtD(n.t)}</div></div>`).join('')||'<p class="mu">—</p>'}</div>`;
  $('#pb').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;S.db.collection('notices').doc('n'+Date.now()).set({text:t,t:Date.now()});toast('Posted');$('#mt').value=''};
  v.querySelectorAll('.wm').forEach(b=>b.onclick=()=>{const s=S.students.find(x=>x.id===b.dataset.i);const d=dues(s);wa(s.wa,`Hello ${s.name}, Krishna Library: ${$('#mt').value.trim()||(d.amt?'your fee of ₹'+d.amt+' is pending.':'all clear, thank you!')}`)})},
-qry(v){v.innerHTML=`<div class="card"><h3>Queries & Feedback</h3>${S.queries.slice().sort((a,b)=>b.t-a.t).map(q=>`<div class="it"><b>${esc(q.name)}</b> <span class="pill b">${esc(q.type)}</span><div>${esc(q.text)}</div><div class="mu">${fmtD(q.t)}</div></div>`).join('')||'<p class="mu">No queries yet</p>'}</div>`}};
+qry(v){const qs=S.queries.slice().sort((a,b)=>b.t-a.t);v.innerHTML=`<div class="card"><h3>Queries & Feedback (${qs.filter(q=>!q.reply).length} open)</h3>${qs.map(q=>`<div class="it"><b>${esc(q.name)}</b> <span class="pill b">${esc(q.type)}</span> <span class="pill ${q.reply?'g':'r'}">${q.reply?'Resolved':'Open'}</span><div>${esc(q.text)}</div><div class="mu">${fmtD(q.t)}</div>${q.reply?`<div class="mu" style="margin-top:6px">↩️ ${esc(q.reply)}</div>`:`<textarea class="rt" rows="2" placeholder="Write a reply…" data-i="${q.id}" style="margin-top:8px"></textarea><button class="sm rb" data-i="${q.id}">Reply & resolve</button>`}</div>`).join('')||'<p class="mu">No queries yet</p>'}</div>`;
+ v.querySelectorAll('.rb').forEach(b=>b.onclick=async()=>{const q=S.queries.find(x=>x.id===b.dataset.i);const t=v.querySelector('.rt[data-i="'+q.id+'"]').value.trim();if(!t)return toast('Write a reply first');const{id,...d}=q;b.disabled=true;await DB.collection('queries').doc(q.id).set({...d,reply:t,rt:Date.now()});toast('Reply sent ✔')})}};
 
 /* ---------- STUDENT ---------- */
 let cam=null;function stopCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+function doOut(){const s=me();const o=openA(s);if(!o)return;o.out=Date.now();save(s);S.am=null;toast('Out marked ✔');S.tab='home';draw()}
+async function scanQR(onHit){try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});const vd=$('#vd');vd.style.display='block';vd.srcObject=cam;await vd.play();const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const tick=async()=>{if(!cam)return;if(vd.readyState>=2&&vd.videoWidth){let hit=null;
+  if('BarcodeDetector'in window){try{const r=await new BarcodeDetector({formats:['qr_code']}).detect(vd);if(r[0])hit=r[0].rawValue}catch(e){}}
+  if(!hit&&window.jsQR){const k=Math.min(1,640/vd.videoWidth);cv.width=vd.videoWidth*k;cv.height=vd.videoHeight*k;cx.drawImage(vd,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height);const c=jsQR(im.data,im.width,im.height);if(c)hit=c.data}
+  if(hit==='KRISHNA-LIB'){stopCam();$('#vd')&&($('#vd').style.display='none');return onHit()}}
+  setTimeout(tick,250)};tick()}catch(e){toast('Camera not available — allow camera permission, or use Mark manually')}}
 function punch(){const s=me();const o=openA(s);if(o){o.out=Date.now();save(s);toast('Out marked ✔');S.tab='home';return draw()}
  if(s.seat)return doIn(s.seat);S.tab='scan';S.askSeat=true;draw()}
 async function doIn(seat){const s=me();const n=+String(seat).trim();if(!(n>=1&&n<=SEATS))return toast('Enter a seat from 1 to '+SEATS);
  const{data:inf}=await sb.rpc('seat_info');const rv=((inf&&inf.reserved)||[]).map(String),oc=((inf&&inf.occupied)||[]).map(String);
  if(rv.includes(String(n)))return toast('Seat '+n+' is reserved');if(oc.includes(String(n)))return toast('Seat '+n+' is taken');
- s.att=s.att||[];s.att.push({in:Date.now(),seat:n});save(s);S.askSeat=false;toast('In marked — Seat '+n+' ✔');S.tab='home';draw()}
-function dayHours(s){const m={};(s.att||[]).forEach(a=>{const e=a.out||Date.now();const k=dayOf(a.in);m[k]=(m[k]||0)+(e-a.in)/3600000});return m}
-function bars(items,max,dense){return`<div class="bars${dense?' dense':''}">${items.map(i=>`<div class="bc"><span class="bv">${i.v?i.v.toFixed(1):''}</span><div class="bb"><i class="${i.hl?'hl':''}" style="height:${Math.min(100,i.v/max*100)}%"></i></div><span class="bl">${i.l}</span></div>`).join('')}</div>`}
+ s.att=s.att||[];s.att.push({in:Date.now(),seat:n});save(s);S.askSeat=false;S.am=null;toast('In marked — Seat '+n+' ✔');S.tab='home';draw()}
+function dayHours(s){const m={};(s.att||[]).forEach(a=>{const e=a.out||(Date.now()-a.in<14*36e5?Date.now():Math.max(a.in,new Date(a.in).setHours(18,0,0,0)));const k=dayOf(a.in);m[k]=(m[k]||0)+(e-a.in)/3600000});return m}
+function bars(items,max,dense,fmt){return`<div class="bars${dense?' dense':''}">${items.map(i=>`<div class="bc"><span class="bv">${i.v?(fmt?fmt(i.v):i.v.toFixed(1)):''}</span><div class="bb"><i class="${i.hl?'hl':''}" style="height:${Math.min(100,i.v/max*100)}%"></i></div><span class="bl">${i.l}</span></div>`).join('')}</div>`}
 function ring(v,g){const p=Math.min(1,v/g);return`<svg viewBox="0 0 100 100" width="112" height="112"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ffc21a" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${264*(1-p)}" transform="rotate(-90 50 50)"/><text x="50" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="var(--tx)">${v.toFixed(1)}h</text><text x="50" y="64" text-anchor="middle" font-size="8" fill="var(--mu)">of ${g}h goal</text></svg>`}
 const studV={
 home(v){const s=me();if(!s)return;const o=openA(s),d=dues(s);const mk=mkey(new Date());const td=dayHours(s)[today()]||0;
  v.innerHTML=`<div class="idc"><img class="ph" src="${esc(s.photo||'')}" alt=""><h2>${esc(s.name)}</h2><div class="idb">ID · ${esc(s.id)}</div><div class="m">${esc(s.exam||'')} · ${s.hours||''} hours · ${esc(s.slot)}</div><div class="st ${o?'in':''}">${o?'● IN · Seat '+o.seat:'○ OUT'}${!o&&s.seat?' · Reserved seat '+s.seat:''}</div></div>
- <div class="stat"><div><b>${td.toFixed(1)}h</b>Studied today</div><div><b>${new Set((s.att||[]).filter(a=>dayOf(a.in).slice(0,7)===mk).map(a=>dayOf(a.in))).size}</b>Days present</div><div><b>${o?fmtT(o.in):'—'}</b>Checked in at</div><div><b>₹${d.amt}</b>Dues</div></div>
+ ${planNote(s)}<div class="stat"><div><b>${td.toFixed(1)}h</b>Studied today</div><div><b>${new Set((s.att||[]).filter(a=>dayOf(a.in).slice(0,7)===mk).map(a=>dayOf(a.in))).size}</b>Days present</div><div><b>${o?fmtT(o.in):'—'}</b>Checked in at</div><div><b>₹${d.amt}</b>Dues</div></div>
+ <div class="card"><h3>🔥 ${streakOf(s)}-day streak</h3><div class="bdg">${badges(s).map(b=>`<div class="${b[2]?'ok':''}"><b>${b[0]}</b>${b[1]}</div>`).join('')}</div></div>
  <div class="card"><h3>Attendance history</h3>${(s.att||[]).slice().reverse().slice(0,15).map(a=>`<div class="it row"><span>${fmtD(a.in)}${a.seat?' · Seat '+a.seat:''}</span><span class="mu">${fmtT(a.in)} → ${a.out?fmtT(a.out):'…'}</span><span class="fit"><b>${a.out?((a.out-a.in)/3600000).toFixed(1)+'h':'in'}</b></span></div>`).join('')||'<p class="mu">No entries yet. Use the Scan tab to mark In.</p>'}</div>`},
-scan(v){v.innerHTML=`<div class="card"><h3>QR Scan — In / Out</h3><p class="mu">Scan the QR at the library entrance.</p><video id="vd" playsinline muted style="display:none"></video><div class="row"><button id="st">📷 Scan with camera</button><button class="s" id="mn">Manual ${openA(me())?'Out':'In'}</button></div>${S.askSeat?`<div style="margin-top:12px"><h3>Which seat are you on?</h3><input id="sn" type="number" min="1" max="${SEATS}" placeholder="Seat number written on the desk"><button class="gold" id="sg" style="width:100%">Confirm seat & mark In</button></div>`:''}</div>
- <div class="card"><h3>Query / Feedback</h3><select id="qt"><option>Query</option><option>Feedback</option><option>Problem</option></select><textarea id="qx" rows="3" placeholder="Write here…"></textarea><button id="qs" style="width:100%">Send</button></div>`;
- $('#mn').onclick=punch;if($('#sg'))$('#sg').onclick=()=>doIn($('#sn').value);
- $('#qs').onclick=()=>{const t=$('#qx').value.trim();if(!t)return;S.db.collection('queries').doc('q'+Date.now()).set({name:me().name,sid:S.me,type:$('#qt').value,text:t,t:Date.now()});$('#qx').value='';toast('Sent to the owner ✔')};
- $('#st').onclick=async()=>{if(!('BarcodeDetector'in window))return toast('Scanning not supported here — use Manual');
-  try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const vd=$('#vd');vd.style.display='block';vd.srcObject=cam;await vd.play();const bd=new BarcodeDetector({formats:['qr_code']});
-  const loop=async()=>{if(!cam)return;try{const r=await bd.detect(vd);if(r.some(x=>x.rawValue==='KRISHNA-LIB')){stopCam();return punch()}}catch(e){}setTimeout(loop,300)};loop()}catch(e){toast('Camera permission denied — use Manual')}}},
+scan(v){const s=me();const o=openA(s);const mode=S.am||(o?'out':'in');
+ v.innerHTML=`<div class="card"><h3>Attendance</h3><div class="seg"><button id="mi" class="${mode==='in'?'on':''}">⬇️ IN</button><button id="mo" class="${mode==='out'?'on':''}">⬆️ OUT</button></div>
+ <p class="mu" style="margin-top:0">${o?'You are IN since '+fmtT(o.in)+' · Seat '+o.seat:'You are currently OUT'}</p>
+ ${mode==='in'?`<input id="sn" type="number" min="1" max="${SEATS}" placeholder="Choose your seat number (1–${SEATS})" value="${s.seat||''}"${s.seat?' readonly':''}><p class="mu" style="margin-top:0">${s.seat?'🔒 Your reserved seat':'Seat number is written on your desk'}</p>`:'<p class="mu" style="margin-top:0">No seat number needed for OUT</p>'}
+ <video id="vd" playsinline muted style="display:none"></video>
+ <div class="row"><button id="st">📷 Scan QR</button><button class="s" id="mn">✍️ Mark manually</button></div></div>
+ <div class="card"><h3>Query / Feedback</h3><select id="qt"><option>Query</option><option>Feedback</option><option>Problem</option></select><textarea id="qx" rows="3" placeholder="Write here…"></textarea><button id="qs" style="width:100%">Send</button></div>
+ ${S.queries.length?`<div class="card"><h3>My queries</h3>${S.queries.slice().sort((a,b)=>b.t-a.t).map(q=>`<div class="it"><span class="pill b">${esc(q.type)}</span> <span class="pill ${q.reply?'g':'r'}">${q.reply?'Replied':'Open'}</span><div>${esc(q.text)}</div>${q.reply?`<div class="mu" style="margin-top:4px">↩️ Library: ${esc(q.reply)}</div>`:''}</div>`).join('')}</div>`:''}`;
+ $('#mi').onclick=()=>{stopCam();S.am='in';draw()};$('#mo').onclick=()=>{stopCam();S.am='out';draw()};
+ const go=async()=>{if(mode==='in'){if(o)return toast('You are already IN. Mark OUT first.');await doIn($('#sn').value)}else{if(!o)return toast('You are not IN right now');doOut()}};
+ $('#mn').onclick=go;
+ $('#st').onclick=()=>{if(mode==='in'){const n=+$('#sn').value;if(!(n>=1&&n<=SEATS))return toast('First choose your seat number');if(o)return toast('You are already IN. Mark OUT first.')}else if(!o)return toast('You are not IN right now');scanQR(go)};
+ $('#qs').onclick=()=>{const t=$('#qx').value.trim();if(!t)return;S.db.collection('queries').doc('q'+Date.now()).set({name:me().name,sid:S.me,uid:S.uid,type:$('#qt').value,text:t,t:Date.now()});$('#qx').value='';toast('Sent to the owner ✔')}},
 analysis(v){const s=me();const dh=dayHours(s);const goal=+s.hours||6;const td=dh[today()]||0;const now=new Date();const mk=mkey(now);const pad=n=>String(n).padStart(2,'0');
  const wk=[];for(let i=6;i>=0;i--){const t=Date.now()-i*864e5;wk.push({l:new Date(t).toLocaleDateString('en-IN',{weekday:'short'}),v:dh[dayOf(t)]||0,hl:i===0})}
  const nd=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();const md=[];for(let d=1;d<=nd;d++)md.push({l:(d===1||d%5===0)?d:'',v:dh[mk+'-'+pad(d)]||0,hl:d===now.getDate()});
@@ -217,7 +297,7 @@ analysis(v){const s=me();const dh=dayHours(s);const goal=+s.hours||6;const td=dh
  <div class="card"><h3>This month — day by day</h3>${bars(md,Math.max(goal,...md.map(x=>x.v)),1)}<p class="mu" style="margin:8px 0 0">${days} days present of ${now.getDate()} so far</p></div>
  <div class="card"><h3>Monthly totals (hours)</h3>${bars(mt,Math.max(1,...mt.map(x=>x.v)))}</div>`},
 fees(v){const s=me(),d=dues(s);v.innerHTML=`<div class="card"><h3>My Fee</h3><p>Plan: <b>${s.hours} hours · ${esc(s.slot)}</b></p><p>Fee: <b>₹${s.fee}</b></p><p>Dues: <span class="pill ${d.amt?'r':'g'}">${d.amt?'₹'+d.amt+' ('+d.months.length+' unpaid)':'No dues'}</span></p>
- <h3 style="margin-top:14px">Paid</h3>${(s.paid||[]).map(m=>`<div class="it">✔ ${m}</div>`).join('')||'<p class="mu">No payments recorded yet</p>'}</div>`},
+ <h3 style="margin-top:14px">Paid</h3>${(s.pays&&s.pays.length?s.pays.slice().reverse().map(p=>`<div class="it row"><span>✔ ${p.m}</span><span class="mu">${fmtD(p.t)}</span><span class="fit"><b>₹${p.amt}</b></span></div>`):(s.paid||[]).map(m=>`<div class="it">✔ ${m}</div>`)).join('')||'<p class="mu">No payments recorded yet</p>'}</div>`},
 msg(v){v.innerHTML=`<div class="card"><h3>Library updates</h3>${S.notices.slice().sort((a,b)=>b.t-a.t).map(n=>`<div class="it">${esc(n.text)}<div class="mu">${fmtD(n.t)}</div></div>`).join('')||'<p class="mu">No updates</p>'}</div>`},
 me(v){const s=me();v.innerHTML=`<div class="card" style="text-align:center"><img class="big" id="pv" src="${esc(s.photo||'')}" alt=""><input type="file" id="ph" accept="image/*"><h3>${esc(s.name)} <span class="pill b">${esc(s.id)}</span></h3></div>
  <div class="card"><h3>Profile</h3><label class="mu">Name</label><input value="${esc(s.name)}" readonly><label class="mu">Exam preparing for (you can change)</label><input id="ex" value="${esc(s.exam)}" placeholder="Exam"><label class="mu">Address</label><input value="${esc(s.addr)}" readonly><label class="mu">WhatsApp</label><input value="${esc(s.wa)}" readonly><p class="mu">Name, address and phone can only be changed by the library owner.</p><div class="mu">Plan: ${s.hours} hours · ${esc(s.slot)}</div><br><button id="sv" style="width:100%">Save</button></div>`;
